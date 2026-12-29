@@ -9,7 +9,10 @@ df = pd.read_csv("fcc-forum-pageviews.csv", index_col='date', parse_dates=True)
 print(type(df.index))
 
 # Clean data
-df = None
+print(len(df))
+df = df.loc[(df['value'] > df['value'].quantile(0.025)) & 
+            (df['value'] < df['value'].quantile(0.975))]
+print(len(df))
 
 
 def draw_line_plot():
